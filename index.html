@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Happy Birthday Jannat 🎉 | From Senpai</title>
+<style>
+  /* Root pastel color theme - soft romantic + dreamy */
+  :root {
+    --pink-light: #ffd6e8;
+    --pink-medium: #ff8ab8;
+    --pink-dark: #d94f7c;
+    --lavender-light: #f2e9ff;
+    --lavender-medium: #b794f8;
+    --lavender-dark: #7b42f6;
+    --text-dark: #3a0ca3;
+    --text-muted: #5a189a;
+    --shadow-glow: rgba(255, 138, 184, 0.6);
+    --bg-gradient: linear-gradient(135deg, var(--pink-light), var(--lavender-light));
+    --radius: 20px;
+  }
+
+  /* Reset */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body, html {
+    margin: 0; padding: 0;
+    height: 100%;
+    background: var(--bg-gradient);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    overflow-y: auto;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  /* Container */
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    user-select: none;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  header h1 {
+    font-weight: 900;
+    font-size: 2.8rem;
+    letter-spacing: 0.06em;
+    margin: 0;
+    color: var(--pink-dark);
+    text-shadow:
+      0 0 6px var(--shadow-glow),
+      0 0 10px var(--pink-medium);
+    animation: glowPulse 3s ease-in-out infinite alternate;
+  }
+  header p {
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Countdown Timer Box */
+  #countdown {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .time-segment {
+    background: white;
+    background: rgba(255 255 255 / 0.85);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 12px rgb(255 138 184 / 0.25);
+    padding: 16px 20px;
+    width: 70px;
+    text-align: center;
+    user-select: none;
+    cursor: default;
+  }
+  .time-segment strong {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--pink-dark);
+    text-shadow:
+      0 0 8px var(--shadow-glow),
+      0 0 12px var(--pink-medium);
+  }
+  .time-segment small {
+    display: block;
+    margin-top: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* Unlock message */
+  #unlock-message {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s forwards;
+  }
+
+  /* Birthday wish box */
+  #birthdayWish {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    padding: 24px 16px;
+    background: rgba(255 255 255 / 0.85);
+    border-radius: var(--radius);
+    box-shadow:
+      0 8px 28px rgb(255 138 184 / 0.35);
+  }
+  #birthdayWish h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--pink-dark);
+    margin: 0;
+    text-shadow:
+      0 0 8px var(--shadow-glow),
+      0 0 12px var(--pink-medium);
+  }
+  #birthdayWish p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  #birthdayWish .final-line {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--lavender-dark);
+    text-shadow:
+      0 0 10px var(--lavender-medium);
+    animation: pulseGlow 2.5s infinite alternate;
+  }
+
+  /* Buttons */
+  .btn-group {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+  }
+  .btn {
+    background: linear-gradient(135deg, var(--pink-medium), var(--lavender-medium));
+    border: none;
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-weight: 800;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 8px 16px rgb(255 138 184 / 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    user-select: none;
+  }
+  .btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 14px 24px rgb(255 138 184 / 0.55);
+  }
+  .btn:active {
+    transform: scale(0.96);
+  }
+
+  /* Floating Hearts and Sparkles */
+  .floating {
+    position: fixed;
+    pointer-events: none;
+    user-select: none;
+    z-index: 999;
+  }
+  .heart {
+    font-size: 24px;
+    color: var(--pink-medium);
+    opacity: 0.85;
+    animation: floatUp 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px var(--shadow-glow));
+  }
+  .heart:nth-child(odd) {
+    animation-delay: 3s;
+    font-size: 18px;
+    color: var(--lavender-medium);
+  }
+  .sparkle {
+    font-size: 16px;
+    color: var(--lavender-dark);
+    opacity: 0.8;
+    animation: twinkle 4s linear infinite alternate;
+  }
+
+  /* Animations */
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+      opacity: 0.8;
+    }
+    50% {
+      transform: translateY(-40px) translateX(6px) rotate(15deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-80px) translateX(-4px) rotate(-10deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes twinkle {
+    0%, 100% {opacity: 0.7;}
+    50% {opacity: 1;}
+  }
+
+  @keyframes glowPulse {
+    0% {
+      text-shadow:
+        0 0 6px var(--shadow-glow),
+        0 0 10px var(--pink-medium);
+    }
+    100% {
+      text-shadow:
+        0 0 14px var(--shadow-glow),
+        0 0 26px var(--pink-medium);
+    }
+  }
+
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulseGlow {
+    0% {
+      text-shadow:
+        0 0 10px var(--lavender-medium);
+    }
+    100% {
+      text-shadow:
+        0 0 30px var(--lavender-medium);
+    }
+  }
+
+  /* Scrollbar for mobile smoothness */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--pink-medium);
+    border-radius: 20px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" role="main" aria-live="polite" aria-label="Birthday countdown and wish">
+
+  <header>
+    <h1>Happy Birthday, Jannat!</h1>
+    <p>Website will unlock on <strong>18 November 2025</strong></p>
+  </header>
+
+  <section id="countdown" aria-label="Countdown timer">
+    <div class="time-segment" aria-live="off">
+      <strong id="days">00</strong>
+      <small>Days</small>
+    </div>
+    <div class="time-segment" aria-live="off">
+      <strong id="hours">00</strong>
+      <small>Hours</small>
+    </div>
+    <div class="time-segment" aria-live="off">
+      <strong id="minutes">00</strong>
+      <small>Minutes</small>
+    </div>
+    <div class="time-segment" aria-live="off">
+      <strong id="seconds">00</strong>
+      <small>Seconds</small>
+    </div>
+  </section>
+
+  <div id="unlock-message" role="alert" aria-live="assertive" aria-atomic="true">
+    ✨ This special birthday message will unlock on 18 November. Please wait with excitement! ✨
+  </div>
+
+  <section id="birthdayWish" aria-live="polite" aria-hidden="true" tabindex="-1">
+    <h2>🎉 Happy Birthday, Jannat! 💖</h2>
+    <p>Tomar jonno amar shobcheye bhalo kamona gulo.</p>
+    <p>Tumi amar praner alo, amar shopner rong.</p>
+    <p>Shuvo jonmodin, amar bhalobasar rupkotha.</p>
+    <p class="final-line">Ami tomake onek bhalobashi, Jannat 💗</p>
+
+    <div class="btn-group">
+      <button id="btnGift" class="btn" aria-label="Open gift surprise">🎁 Open Gift</button>
+      <button id="btnMessage" class="btn" aria-label="Read love message">💌 Read Message</button>
+      <button id="btnLove" class="btn" aria-label="Show love animation">💞 Love Animation</button>
+      <button id="btnCake" class="btn" aria-label="Celebrate cake surprise">🎂 Cake Surprise</button>
+    </div>
+  </section>
+</div>
+
+<!-- Floating hearts container -->
+<div id="floatingContainer" class="floating" aria-hidden="true"></div>
+
+<script>
+  // Target date in Dhaka timezone (UTC+6)
+  const targetDate = new Date('2025-11-18T00:00:00+06:00');
+
+  // Elements refs
+  const daysEl = document.getElementById('days');
+  const hoursEl = document.getElementById('hours');
+  const minutesEl = document.getElementById('minutes');
+  const secondsEl = document.getElementById('seconds');
+  const unlockMessage = document.getElementById('unlock-message');
+  const birthdayWish = document.getElementById('birthdayWish');
+  const floatingContainer = document.getElementById('floatingContainer');
+
+  // Update countdown every second
+  function updateCountdown() {
+    const now = new Date();
+    const diff = targetDate - now;
+
+    if(diff <= 0) {
+      // Unlock birthday wish
+      daysEl.textContent = '00';
+      hoursEl.textContent = '00';
+      minutesEl.textContent = '00';
+      secondsEl.textContent = '00';
+
+      unlockMessage.style.display = 'none';
+      birthdayWish.style.display = 'flex';
+      birthdayWish.setAttribute('aria-hidden', 'false');
+      birthdayWish.focus();
+      startFloatingHearts();
+
+      clearInterval(intervalId);
+      return;
+    }
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    daysEl.textContent = String(d).padStart(2,'0');
+    hoursEl.textContent = String(h).padStart(2,'0');
+    minutesEl.textContent = String(m).padStart(2,'0');
+    secondsEl.textContent = String(s).padStart(2,'0');
+  }
+
+  const intervalId = setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Floating hearts & sparkles animation
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.textContent = '❤️';
+    heart.style.position = 'absolute';
+    heart.style.fontSize = (14 + Math.random() * 12) + 'px';
+    heart.style.color = `rgba(255, 138, 184, ${0.5 + Math.random() * 0.5})`;
+    heart.style.left = (Math.random() * 100) + 'vw';
+    heart.style.bottom = '-40px';
+    heart.style.pointerEvents = 'none';
+    heart.style.userSelect = 'none';
+    heart.style.opacity = '0';
+    heart.style.transition = 'transform 5s linear, opacity 5s linear';
+    floatingContainer.appendChild(heart);
+
+    // Trigger animation
+    setTimeout(() => {
+      heart.style.opacity = '1';
+      heart.style.transform = `translateY(-110vh) translateX(${(Math.random()-0.5)*30}vw) rotate(${(Math.random()*60)-30}deg) scale(1.2)`;
+    }, 50);
+
+    // Remove after animation
+    setTimeout(() => {
+      floatingContainer.removeChild(heart);
+    }, 5200);
+  }
+
+  function startFloatingHearts() {
+    const heartsCount = 8;
+    let count = 0;
+    const interval = setInterval(() => {
+      if(count >= heartsCount) {
+        clearInterval(interval);
+        return;
+      }
+      createHeart();
+      count++;
+    }, 600);
+  }
+
+  // Button handlers
+  document.getElementById('btnGift').addEventListener('click', () => {
+    alert('🎁 Surprise Gift! Ami tomar jonno ekta chhoto upohar niye esechi! Bhalobashi ❤️');
+  });
+  document.getElementById('btnMessage').addEventListener('click', () => {
+    alert('💌 Tomake amar prokrito bhalobashar kotha bolte chai... Tumi amar shopner alo. Shuvo jonmodin!');
+  });
+  document.getElementById('btnLove').addEventListener('click', () => {
+    startFloatingHearts();
+    alert('💞 Love is in the air!');
+  });
+  document.getElementById('btnCake').addEventListener('click', () => {
+    alert('🎂 Cake time! Cholo shathe cake kete shuvo jonmodin upolokkhe celebrate kori!');
+  });
+
+</script>
+</body>
+</html>
